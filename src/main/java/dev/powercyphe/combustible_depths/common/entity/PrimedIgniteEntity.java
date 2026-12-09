@@ -86,8 +86,7 @@ public class PrimedIgniteEntity extends Entity {
                         explosionParticle, explosionParticle,
                         WeightedList.<ExplosionParticleInfo>builder()
                                 .add(new ExplosionParticleInfo(ParticleTypes.SMOKE, 1F, 0.7F))
-                                .build(),
-                        level.registryAccess().lookupOrThrow(Registries.SOUND_EVENT).wrapAsHolder(SoundEvents.EMPTY)
+                                .build(), null
                 );
                 this.explode();
             }

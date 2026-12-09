@@ -1,10 +1,10 @@
 package dev.powercyphe.combustible_depths.common.payload;
 
-import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -22,8 +22,8 @@ import dev.powercyphe.combustible_depths.common.registry.CDSounds;
 
 public record IgniteExplosionPayload(BlockState state, Vec3 pos, int explosionChainIndex) implements CustomPacketPayload {
     public static final Type<IgniteExplosionPayload> TYPE = new Type<>(CombustibleDepths.id("ignite_explosion"));
-    public static final StreamCodec<ByteBuf, IgniteExplosionPayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), IgniteExplosionPayload::state,
+    public static final StreamCodec<RegistryFriendlyByteBuf, IgniteExplosionPayload> CODEC = StreamCodec.composite(
+            Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, IgniteExplosionPayload::state,
             Vec3.STREAM_CODEC, IgniteExplosionPayload::pos,
             ByteBufCodecs.INT, IgniteExplosionPayload::explosionChainIndex,
             IgniteExplosionPayload::new

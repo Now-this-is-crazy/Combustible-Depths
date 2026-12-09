@@ -10,7 +10,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -27,7 +27,7 @@ public interface CDBlocks {
                     .strength(21F, 1200F)
                     .lightLevel(state -> 3)
                     .mapColor(MapColor.COLOR_BLACK)
-                    .sound(SoundType.BASALT)
+                    .sound(BlockSoundSets.BASALT)
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .forceSolidOn()
     );

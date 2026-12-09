@@ -1,0 +1,10 @@
+{
+  "block.combustible_depths.ignite": "Ígnetita",
+  "block.combustible_depths.soul_ignite": "Ígnetita das Almas",
+
+  "subtitles.combustible_depths.ignite.ignite": "Ígnetita acende",
+  "subtitles.combustible_depths.ignite.charge": "Ígnetita carrega",
+  "subtitles.combustible_depths.ignite.explode": "Ígnetita explode",
+
+  "entity.combustible_depths.primed_ignite": "Ígnetita Ativada"
+}
